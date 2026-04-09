@@ -1,4 +1,5 @@
-const { DataTypes } = require("sequelize")
+const { DataTypes } = require("sequelize");
+const {Gender , GenderType} = require("../enum/GenderEnum");
 const db = require("../Config/dbConfig");
 
 const User = db.define("User" , {
@@ -27,6 +28,24 @@ const User = db.define("User" , {
     role : {
         type : DataTypes.STRING,
         allowNull : false
+    },
+    gender : {
+        type : DataTypes.ENUM(...GenderType),
+        defaultValue : Gender.FEMALE,
+        validate: {
+        isIn: {
+            args: [GenderType],
+            msg: "Gender must be MALE, FEMALE or OTHER"
+        }
+    }
+    },
+    dateOfBirth : {
+        type:DataTypes.DATE,
+        allowNull : true
+    },
+    address : {
+        type : DataTypes.STRING,
+        allowNull : true
     },
     softDelete : {
         type : DataTypes.BOOLEAN,
