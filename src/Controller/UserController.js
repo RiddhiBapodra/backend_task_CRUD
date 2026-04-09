@@ -117,6 +117,9 @@ class UserController {
     {
         try{
             const {filter = {} , sort = {} , page = {}} = req.body;
+
+            console.log("BODY:", req.body);
+            console.log("FILTER:", filter);
             const response = await userservice.getUserByFilter(filter , page , sort);
 
             if(!response)

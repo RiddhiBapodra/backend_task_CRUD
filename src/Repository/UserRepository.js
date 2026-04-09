@@ -42,8 +42,13 @@ class UserRepository {
 
         if (email)
             where.email = email
-        if (id)
-            where.id = id;
+        if (id) {
+            if (Array.isArray(id)) {
+                where.id = { [Op.in]: id };
+            } else {
+                where.id = id;
+            }
+        }
         if (role)
             where.role = role;
         if (isActive !== undefined && isActive !== null) {
