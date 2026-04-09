@@ -20,6 +20,7 @@ static send(
       status: new ResponseUtils(status, code, description),
     });
   }
+  // SUCEESS METHODS
     static getOkResponse(
     res,
     data,
@@ -62,9 +63,9 @@ static send(
       message,
     );
   }
-  /*
-   * ERROR METHODS
-   */
+  
+  //ERROR METHODS
+
   static badRequest(res, message = MessageConstant.INVALID_REQUEST) {
     return this.send(
       res,

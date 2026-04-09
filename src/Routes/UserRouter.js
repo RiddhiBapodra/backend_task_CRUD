@@ -10,5 +10,7 @@ router.get("/:id",usercontroller.getUserById);
 router.put("/:id",usercontroller.updateUserById);
 router.delete("/:id",usercontroller.deleteUserById)
 router.post("/login",usercontroller.login)
+router.post("/filter",usercontroller.getUserByFilter)
+
 
 module.exports = router;
